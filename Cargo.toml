@@ -259,7 +259,7 @@ derive_builder = { version = "0.20" }
 anyhow = { version = "1" }
 thiserror = { version = "2" }
 urlencoding = "2.1"
-url = "2.5"      # source-URL parsing and scheme validation (#21)
+url = "2.5.9"    # source-URL parsing and scheme validation (#21)
 ipnet = "2.9"    # private/link-local range checks for SSRF filtering (#21)
 
 # For hashing the cache key
