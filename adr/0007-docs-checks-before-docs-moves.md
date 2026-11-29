@@ -1,6 +1,6 @@
 # ADR 0007: Check the docs in CI now, move them later
 
-- Status: **Proposed**
+- Status: **Accepted**, approved by the owner (stephane-segning)
 - Date: 2026-11-29
 
 Decided 2026-11-29: add the docs checks (agent-guide budget, prose check on changed pages) to CI now. Do not move or split any page until `vaam-apps/emgr-skills` can follow the move.
