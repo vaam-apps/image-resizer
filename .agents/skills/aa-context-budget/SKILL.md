@@ -57,3 +57,12 @@ node <skill-dir>/scripts/context-budget.mjs --max 300 --strict AGENTS.md
 [context-budget.mjs](scripts/context-budget.mjs) exits 1 over budget. It also reports lines
 that look like evidence (CI run ids, commit hashes, ticket references, "verified" dates);
 `--strict` fails on those too.
+
+A decision or standard id is not a ticket. `ADR-0023`, `AD-021`, `RFC-2119`, `ISO-27001`,
+`CVE-2026-1234`, `GHSA-...`, `SP-800` and `UTF-8` pass. A tracker id such as `ANR-1102` is
+still reported. A repository exempts other prefixes with `--allow-prefix P`, repeated per
+prefix:
+
+```sh
+node <skill-dir>/scripts/context-budget.mjs --strict --allow-prefix PEP --allow-prefix D AGENTS.md
+```

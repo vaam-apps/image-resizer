@@ -51,9 +51,10 @@ When unsure, pick the higher tier.
 3. Before you add a dependency, check that it exists in its registry, and check its age and
    its maintainers. Models invent package names, and attackers register them.
 4. Report what ran: the command and its exit code. Never claim a check you did not run.
-5. Write each document in one Diátaxis mode (`aa-diataxis`) and in plain language
-   (`aa-plain-language`). Keep the files loaded on every turn within budget
-   (`aa-context-budget`).
+5. Write each document in one Diátaxis mode (`aa-diataxis`).
+   Write it in plain language (`aa-plain-language`): a new page passes its checker whole,
+   an edited page on the paragraphs you touched. Keep the files loaded on every turn
+   within budget (`aa-context-budget`).
 
 ## Which skill to load
 
@@ -65,6 +66,7 @@ When unsure, pick the higher tier.
 | Architecture documentation | `aa-arc42` and `aa-c4` |
 | A decision | `aa-madr` |
 | AGENTS.md or CLAUDE.md | `aa-context-budget` |
+| A revamp of an existing repository's docs | `aa-docs-revamp` |
 
 ## Precedence
 
