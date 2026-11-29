@@ -17,21 +17,6 @@ db-path = "~/.cargo/advisory-db"
 db-urls = ["https://github.com/rustsec/advisory-db"]
 yanked = "deny"
 ignore = [
-    # RUSTSEC-2024-0436 (`paste` unmaintained). This entry has now been added,
-    # removed and added again, so the history is worth keeping straight:
-    # it was originally ignored for rav1e; #67/#68 deleted it when libavif-sys
-    # replaced ravif/rav1e and `paste` left the graph; #134 took out the C
-    # codecs and brought ravif/rav1e back, and `avif-decode` -> `rav1d` reaches
-    # it too, so it is in the graph twice over:
-    #   cargo tree --all-features -i paste
-    #     paste v1.0.15 (proc-macro)
-    #     |-- rav1d v1.1.0  <- avif-decode
-    #     `-- rav1e v0.8.1  <- ravif
-    # `paste` is a proc-macro with no runtime component and the advisory is
-    # "unmaintained", not a vulnerability. Nothing here can act on it until
-    # both upstreams drop it.
-    "RUSTSEC-2024-0436",
-
     # RUSTSEC-2026-0258/0098/0099/0104 (h2 empty DATA frames; rustls-webpki
     # name-constraint and CRL-panic issues) were previously ignored here: GH #56
     # found `aws-sdk-s3`'s own `default` feature set pulled in BOTH TLS stacks
