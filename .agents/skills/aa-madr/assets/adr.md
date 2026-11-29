@@ -2,53 +2,34 @@
 status: proposed
 date: YYYY-MM-DD
 decision-makers: <people who accept or reject>
-consulted: <people or agents asked, optional>
-informed: <people told of the outcome, optional>
 ---
 
-# <Short title: the problem solved and the solution chosen>
+# <The decision, as a sentence: "Use X for Y">
 
-## Context and Problem Statement
+<!-- Status log, newest first, one line each:
+YYYY-MM-DD accepted by <person>. -->
 
-<Two or three sentences: the situation and the question. A question works well as the last
-sentence.>
-
-## Decision Drivers
-
-* <A force or concern, such as a quality goal from arc42 section 10>
-* <...>
+**Decision:** <One or two sentences: what we do, from <date>. Link the issue or change
+record for the context; do not restate it.>
 
 ## Considered Options
 
-* <Option 1>
-* <Option 2>
-* <Option 3>
+| Option | Good | Bad |
+|---|---|---|
+| **<Chosen option>** | <...> | <...> |
+| <Option 2> | <...> | <...> |
+| Do nothing | <...> | <...> |
 
-## Decision Outcome
+Chosen because <the driver it meets>.
 
-Chosen option: "<option>", because <the drivers it meets>.
+## Consequences
 
-### Consequences
+* <Good or bad, one line each>
 
-* Good, because <...>
-* Bad, because <...>
+## Confirmation
 
-### Confirmation
-
-<How compliance is checked: a guardrail, a review, a test.>
-
-## Pros and Cons of the Options
-
-### <Option 1>
-
-* Good, because <...>
-* Bad, because <...>
-
-### <Option 2>
-
-* Good, because <...>
-* Bad, because <...>
+<The check that proves the code follows the decision: a guardrail, a test, a review.>
 
 ## More Information
 
-<Links: the change record, the arc42 section, related ADRs. Dated corrections go here.>
+<Links only: change record, arc42 section, related ADRs.>

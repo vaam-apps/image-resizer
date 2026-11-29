@@ -59,9 +59,21 @@ Name each page after what the reader wants: `how-to/rotate-the-signing-key.md`, 
 1. Name its mode in one word. If you cannot, it mixes modes: split it.
 2. Check it against the rules of that mode.
 3. Check every link to another mode: the link replaces the text, it does not repeat it.
-4. Run `aa-plain-language` on it.
+4. Run `aa-plain-language` on it: the whole of a new page, the paragraphs you touched on an
+   existing one.
 
 ## Pages for agents
 
 Agents read reference pages and how-to guides most. Procedures and evidence written only for
 agents follow the same modes, kept apart as `aa-context-budget` says.
+
+## Gaps that come up when you restructure
+
+- **A presenter's or meeting script is a how-to guide.** Its goal is "run the session".
+- **Never create an empty mode folder or an invented tutorial.** In the docs index, list the
+  mode as "none yet".
+- **Search for a page's path before you move it.** Other repositories may link to it:
+  `gh api -X GET search/code -f q='<filename> org:<owner>'`, where available. Where it is not,
+  list the risk in the pull request. Keep a cited path, or leave a redirect page at it.
+- **Restructuring moves text and never adds a claim the source does not state.** A new table
+  or sentence cites its file and line, or it is left out.
