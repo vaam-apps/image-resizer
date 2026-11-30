@@ -281,7 +281,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
 opentelemetry = { version = "0.32", optional = true }
-opentelemetry-otlp = { version = "0.33", optional = true, features = ["tokio", "metrics", "trace", "grpc-tonic", "gzip-tonic"] }
+opentelemetry-otlp = { version = "0.32", optional = true, features = ["tokio", "metrics", "trace", "grpc-tonic", "gzip-tonic"] }
 opentelemetry_sdk = { version = "0.32", optional = true, features = ["tokio", "metrics", "rt-tokio", "trace"] }
 opentelemetry-prometheus = { version = "0.32", optional = true }
 tracing-subscriber = { version = "0.3", optional = true, features = ["env-filter", "fmt"] }
@@ -298,6 +298,12 @@ tracing-subscriber = { version = "0.3", optional = true, features = ["env-filter
 # 0.30 made it compile without fixing anything. These versions track each other
 # one for one (tracing-opentelemetry 0.33 <-> opentelemetry 0.32), so they can
 # only be bumped as a set; a per-crate Dependabot bump will always split them.
+#
+# The set is on the 0.32 line, not 0.33, because `axum-otel-metrics` (non-optional)
+# has no release past opentelemetry ^0.32. `opentelemetry-otlp` must stay on 0.32
+# too: at 0.33 it pulled a second opentelemetry_sdk and the exporter traits no
+# longer matched (E0277 in tracer/init.rs). Bump all of them together once
+# axum-otel-metrics supports 0.33 (verified 2026-11-30, index.crates.io).
 tracing-opentelemetry = { version = "0.33", optional = true }
 tracing = { version = "0.1", features = ["attributes"] }
 prometheus = { version = "0.14", optional = true }
