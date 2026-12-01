@@ -1,5 +1,41 @@
 # Changelog
 
+## [0.3.1](https://github.com/vaam-apps/image-resizer/compare/v0.3.0...v0.3.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **bench:** complete the allocator bench that [#170](https://github.com/vaam-apps/image-resizer/issues/170) swept in half-finished ([#171](https://github.com/vaam-apps/image-resizer/issues/171)) ([2818c93](https://github.com/vaam-apps/image-resizer/commit/2818c93da7224fe99a6c8ebf08cd4b0a018680c0))
+* **bench:** refuse to report an asm verdict the tree cannot support ([#170](https://github.com/vaam-apps/image-resizer/issues/170)) ([3d4a493](https://github.com/vaam-apps/image-resizer/commit/3d4a493daab4bbdd907706bce502d4dce589326e))
+* **deps:** bump rustls, rustls-webpki and webpki-root-certs for RustSec advisories ([#178](https://github.com/vaam-apps/image-resizer/issues/178)) ([ae925fb](https://github.com/vaam-apps/image-resizer/commit/ae925fb5a56ed0da30bdc77436cf86bcb52a0849))
+* **deps:** bump url to 2.5.9 for RUSTSEC-2026-0592 ([#182](https://github.com/vaam-apps/image-resizer/issues/182)) ([e6010a6](https://github.com/vaam-apps/image-resizer/commit/e6010a6bf37d0e8add8e2f2e47865c0fa511cdf7))
+* **deps:** clear the remaining cargo-deny advisories ([#183](https://github.com/vaam-apps/image-resizer/issues/183)) ([30c0374](https://github.com/vaam-apps/image-resizer/commit/30c0374bc68ab9d33a71208e1718fb09fd762676))
+* **tracer:** align opentelemetry crates on 0.32 ([#184](https://github.com/vaam-apps/image-resizer/issues/184)) ([bd378ba](https://github.com/vaam-apps/image-resizer/commit/bd378baf21dd218e62d08bee8e50c1d0b3a9a4a6))
+
+
+### Documentation
+
+* adopt the AA-SSDLC skills ([#179](https://github.com/vaam-apps/image-resizer/issues/179)) ([88b22ce](https://github.com/vaam-apps/image-resizer/commit/88b22ce07b75317af781c27d19e8533ddc3d4c97))
+* **adr:** accept 0007 ([#181](https://github.com/vaam-apps/image-resizer/issues/181)) ([6726027](https://github.com/vaam-apps/image-resizer/commit/672602768149a89f5b55a382e79e1a4482538562))
+* move the docs site from MkDocs to VitePress with the vaam-apps theme ([#177](https://github.com/vaam-apps/image-resizer/issues/177)) ([59a8e09](https://github.com/vaam-apps/image-resizer/commit/59a8e0969de3ed6ce47d66e69055c82753a2958b))
+* restructure the docs by AA-SSDLC ([#180](https://github.com/vaam-apps/image-resizer/issues/180)) ([07004e5](https://github.com/vaam-apps/image-resizer/commit/07004e552fbe544de904a6bd8562d8a6176da152))
+
+
+### Tests
+
+* **bench:** decode against a fixed corpus instead of self-encoded fixtures ([#165](https://github.com/vaam-apps/image-resizer/issues/165)) ([12d1f42](https://github.com/vaam-apps/image-resizer/commit/12d1f420d679b26d696606a8f40c76a2bad8d6f7))
+
+
+### Build System
+
+* **deps:** depend on the published vaam-image-webp 0.1.0 ([#169](https://github.com/vaam-apps/image-resizer/issues/169)) ([09500dc](https://github.com/vaam-apps/image-resizer/commit/09500dc447aac2a515345c956607385518cd67df))
+
+
+### Chores
+
+* **deps:** bump aws-smithy-http-client from 1.3.0 to 1.4.2 ([#155](https://github.com/vaam-apps/image-resizer/issues/155)) ([079db25](https://github.com/vaam-apps/image-resizer/commit/079db257d86e73fc24b71aaa09015be463440cf8))
+* **deps:** bump tower-http from 0.6.11 to 0.7.1 ([#158](https://github.com/vaam-apps/image-resizer/issues/158)) ([a5e543b](https://github.com/vaam-apps/image-resizer/commit/a5e543bf2ec62da311df217c11efacc5487414c5))
+
 ## [0.3.0](https://github.com/vaam-apps/image-resizer/compare/v0.2.3...v0.3.0) (2026-09-22)
 
 
