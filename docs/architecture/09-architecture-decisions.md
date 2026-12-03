@@ -1,7 +1,6 @@
 # 9. Architecture decisions
 
-The decision records of this project are kept in the private context
-repository. Each old path under `adr/` keeps a stub with the decision's title.
+The private context repository keeps the decision records of this project. Each old path under `adr/` keeps a stub with the decision's title.
 
 | ADR  | Decision                                                                                                          | Status                            |
 | ---- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------- |

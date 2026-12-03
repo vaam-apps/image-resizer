@@ -2,7 +2,7 @@
 
 EmgR is an imgproxy-compatible, on-the-fly image resizing service written in Rust (Axum + Tokio). It fetches a source image, decodes/resizes/encodes it per an HMAC-signed URL, caches the result to a storage backend, and 301-redirects the caller to the cached bytes.
 
-It aims to be a credible, self-hosted alternative to [imgproxy](https://imgproxy.net/) — see [the measured performance](docs/architecture/10-quality-requirements.md) for an honest, measured comparison against imgproxy v4.0.13, not a marketing claim.
+It aims to be a credible, self-hosted alternative to [imgproxy](https://imgproxy.net/). [The measured performance](docs/architecture/10-quality-requirements.md) gives an honest comparison against imgproxy v4.0.13, not a marketing claim.
 
 ## Install and run
 
