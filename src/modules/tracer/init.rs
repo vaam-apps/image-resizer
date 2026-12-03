@@ -1,6 +1,6 @@
+use super::http_metrics::HttpMetricsLayer;
 use crate::modules::env::env::EnvConfig;
 use anyhow::Result;
-use axum_otel_metrics::{HttpMetricsLayer, HttpMetricsLayerBuilder, PathSkipper};
 use opentelemetry::global;
 use opentelemetry::trace::TracerProvider;
 use opentelemetry_otlp::{Compression, Protocol, SpanExporter, WithExportConfig, WithTonicConfig};
@@ -9,7 +9,6 @@ use opentelemetry_sdk::metrics::SdkMeterProvider;
 use opentelemetry_sdk::trace::{
     RandomIdGenerator, Sampler, SdkTracerProvider, TracerProviderBuilder,
 };
-use std::sync::Arc;
 use std::time::Duration;
 use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
 
@@ -91,12 +90,9 @@ pub async fn init_tracing(
     let tracer_provider = init_tracer_provider(otlp_span_endpoint, otlp_service_name.clone())?;
     let meter_provider = init_meter_provider(otlp_metric_endpoint, otlp_service_name)?;
 
-    let metrics = HttpMetricsLayerBuilder::default()
-        .with_skipper(PathSkipper::new_with_fn(Arc::new(|s: &str| {
-            s.starts_with("/health") || s.starts_with("/metrics")
-        })))
-        .with_provider(meter_provider.clone())
-        .build();
+    let metrics = HttpMetricsLayer::new(&meter_provider, |s: &str| {
+        s.starts_with("/health") || s.starts_with("/metrics")
+    });
 
     // Set up Tracing with OpenTelemetry
     let tracer = tracer_provider.tracer("emgr");

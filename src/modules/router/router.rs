@@ -51,7 +51,7 @@ fn build_app(api_service: Arc<ApiService>) -> Router {
 
 #[cfg(feature = "otel")]
 pub async fn router(
-    metrics: axum_otel_metrics::HttpMetricsLayer,
+    metrics: crate::modules::tracer::HttpMetricsLayer,
     api_service: Arc<ApiService>,
 ) -> Result<Router> {
     // Read through the `Arc` before `build_app` takes ownership of it -
