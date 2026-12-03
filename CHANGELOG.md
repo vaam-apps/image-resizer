@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.3.2](https://github.com/vaam-apps/image-resizer/compare/v0.3.1...v0.3.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **otel:** move the whole OpenTelemetry stack to 0.33 ([#193](https://github.com/vaam-apps/image-resizer/issues/193)) ([bb19746](https://github.com/vaam-apps/image-resizer/commit/bb19746435f4a3936ec2c65d257d205cc9c5a2b6))
+
+
+### Documentation
+
+* move the ADRs out, split every page under a 10-minute read and build an arc42 ([#190](https://github.com/vaam-apps/image-resizer/issues/190)) ([4ebf42c](https://github.com/vaam-apps/image-resizer/commit/4ebf42cdf2a914d715ddeda5085a06e4cb48c804))
+
+
+### Build System
+
+* **deps:** move pin-project-lite off the yanked 0.2.17 ([#191](https://github.com/vaam-apps/image-resizer/issues/191)) ([ec70f8d](https://github.com/vaam-apps/image-resizer/commit/ec70f8df8d7e6eb77097b9bcad65ab64327a420b))
+
+
+### Chores
+
+* **deps:** bump fast_image_resize from 6.1.0 to 6.2.0 ([#186](https://github.com/vaam-apps/image-resizer/issues/186)) ([405f2db](https://github.com/vaam-apps/image-resizer/commit/405f2db2987e7b5afba63dbb9ab42cd3f637a185))
+* **deps:** bump opentelemetry from 0.32.0 to 0.33.1 ([#185](https://github.com/vaam-apps/image-resizer/issues/185)) ([a8209d6](https://github.com/vaam-apps/image-resizer/commit/a8209d65253a6cc13609d8dc1c9059175b764812))
+* **deps:** bump serde_json from 1.0.151 to 1.0.154 ([#189](https://github.com/vaam-apps/image-resizer/issues/189)) ([6814fc1](https://github.com/vaam-apps/image-resizer/commit/6814fc1addff5480c42643f7f0598339aee95d29))
+
 ## [0.3.1](https://github.com/vaam-apps/image-resizer/compare/v0.3.0...v0.3.1) (2026-12-01)
 
 
