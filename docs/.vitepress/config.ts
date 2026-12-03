@@ -73,6 +73,8 @@ export default defineMd3Config({
         text: "User guide",
         items: [
           { text: "API reference", link: "/user-guide/api-reference" },
+          { text: "Processing options", link: "/user-guide/processing-options" },
+          { text: "JPEG tuning, trim, padding, presets", link: "/user-guide/processing-options-tuning" },
           { text: "Examples", link: "/user-guide/examples" },
         ],
       },
@@ -80,6 +82,7 @@ export default defineMd3Config({
         text: "Architecture",
         items: [
           { text: "Overview", link: "/architecture/overview" },
+          { text: "Security, codecs and cache keys", link: "/architecture/security-codecs-and-cache-keys" },
           { text: "Components", link: "/architecture/components" },
         ],
       },
