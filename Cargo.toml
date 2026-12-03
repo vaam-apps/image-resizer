@@ -53,8 +53,7 @@ harness = false
 
 [dependencies]
 axum = { version = "0.8", features = ["tracing", "tokio", "macros"] }
-axum-otel-metrics = { version = "0.14" } # opentelemetry ^0.32, see the tracing-opentelemetry comment
-axum-tracing-opentelemetry = { version = "0.39" }
+axum-tracing-opentelemetry = { version = "0.42" } # opentelemetry ^0.33, see the tracing-opentelemetry comment
 # NOT "compression-full" (C-dependency removal): that feature is gzip+brotli+deflate+zstd,
 # and the zstd arm is the only one that is not pure Rust - it resolves to
 # `zstd-sys`, which compiles the C zstd library from source. gzip/deflate
@@ -280,31 +279,35 @@ rand = "0.9"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
-opentelemetry = { version = "0.33", optional = true }
-opentelemetry-otlp = { version = "0.32", optional = true, features = ["tokio", "metrics", "trace", "grpc-tonic", "gzip-tonic"] }
-opentelemetry_sdk = { version = "0.32", optional = true, features = ["tokio", "metrics", "rt-tokio", "trace"] }
-opentelemetry-prometheus = { version = "0.32", optional = true }
+opentelemetry = { version = "0.33", optional = true, features = ["metrics"] }
+opentelemetry-otlp = { version = "0.33", optional = true, features = ["tokio", "metrics", "trace", "grpc-tonic", "gzip-tonic"] }
+opentelemetry_sdk = { version = "0.33", optional = true, features = ["tokio", "metrics", "rt-tokio", "trace"] }
+opentelemetry-prometheus = { version = "0.33", optional = true }
+opentelemetry-semantic-conventions = { version = "0.33", optional = true, features = ["semconv_experimental"] }
+# The HTTP metrics layer in src/modules/tracer/http_metrics.rs needs these three.
+http-body = { version = "1", optional = true }
+pin-project-lite = { version = "0.2", optional = true }
+tower = { version = "0.5", optional = true, default-features = false }
 tracing-subscriber = { version = "0.3", optional = true, features = ["env-filter", "fmt"] }
 # The whole opentelemetry stack moves together, and this is why (#134).
-# `axum-tracing-opentelemetry` 0.39 - already pinned above before this change -
-# requires opentelemetry ^0.32 and tracing-opentelemetry ^0.33, while everything
-# else here was pinned at 0.29. Cargo resolved that by putting BOTH 0.29.1 and
-# 0.32.0 in the graph, which is not merely wasteful: `opentelemetry`'s globals
-# (tracer provider, propagator) are per-crate-version statics, so the axum layer
-# and this crate's own tracer were configuring two different pipelines.
+# `opentelemetry`'s globals (tracer provider, propagator, meter provider) are
+# per-crate-version statics, and the SDK types only satisfy the traits of the
+# SAME `opentelemetry` version. Two versions in the graph therefore mean two
+# separate pipelines and `SdkTracer: Tracer` / `SdkMeterProvider: MeterProvider`
+# errors. These versions track each other one for one, so they can only be
+# bumped as a set; a per-crate Dependabot bump will always split them:
+#   opentelemetry, opentelemetry_sdk, opentelemetry-otlp, opentelemetry-prometheus,
+#   opentelemetry-semantic-conventions   0.33
+#   tracing-opentelemetry                0.34  (-> opentelemetry ^0.33.0)
+#   axum-tracing-opentelemetry           0.42  (-> opentelemetry ^0.33, tracing-opentelemetry ^0.34)
+# Verified 2026-12-03, index.crates.io (dependency requirements of each release).
 #
-# It surfaced as `SdkTracer: Tracer` unsatisfied - the SDK type came from 0.29
-# and the trait from 0.32 - which is why pinning tracing-opentelemetry *back* to
-# 0.30 made it compile without fixing anything. These versions track each other
-# one for one (tracing-opentelemetry 0.33 <-> opentelemetry 0.32), so they can
-# only be bumped as a set; a per-crate Dependabot bump will always split them.
-#
-# The set is on the 0.32 line, not 0.33, because `axum-otel-metrics` (non-optional)
-# has no release past opentelemetry ^0.32. `opentelemetry-otlp` must stay on 0.32
-# too: at 0.33 it pulled a second opentelemetry_sdk and the exporter traits no
-# longer matched (E0277 in tracer/init.rs). Bump all of them together once
-# axum-otel-metrics supports 0.33 (verified 2026-11-30, index.crates.io).
-tracing-opentelemetry = { version = "0.33", optional = true }
+# `axum-otel-metrics` is not used any more. Its latest release (0.14.1) requires
+# opentelemetry ^0.32, and its `with_provider` takes a 0.32 `MeterProvider`, so
+# it cannot take the 0.33 `SdkMeterProvider`. The upstream bump to 0.33 is an
+# open pull request, not a release (verified 2026-12-03, GitHub API,
+# ttys3/axum-otel-metrics). `http_metrics.rs` is a trimmed port of its layer.
+tracing-opentelemetry = { version = "0.34", optional = true }
 tracing = { version = "0.1", features = ["attributes"] }
 prometheus = { version = "0.14", optional = true }
 dashmap = "6"
@@ -343,6 +346,9 @@ dssim-core = "3.5"
 # Second perceptual metric for examples/codec_report.rs. DSSIM alone is not a
 # fair basis for cross-format comparison - see that file's `Metric` doc.
 ssimulacra2 = "0.5"
+# For the tests of src/modules/tracer/http_metrics.rs: an in-memory metric exporter.
+opentelemetry_sdk = { version = "0.33", features = ["testing", "metrics"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
 
 [[example]]
 name = "codec_report"
@@ -376,6 +382,10 @@ otel = [
     "opentelemetry-otlp",
     "opentelemetry_sdk",
     "opentelemetry-prometheus",
+    "opentelemetry-semantic-conventions",
+    "http-body",
+    "pin-project-lite",
+    "tower",
     "tracing-subscriber",
     "tracing-opentelemetry",
     "prometheus"
