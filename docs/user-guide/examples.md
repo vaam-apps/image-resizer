@@ -109,7 +109,7 @@ GET /8rPY_ywRdyK5SJ0fkdkxHE4oJUYFZ7aHPEFdzWjebtE/rs:fit:1200:0/mb:150000/aHR0cHM
 Resizes to fit within 1200px width (height `0` means "not set" — aspect
 ratio preserved), then encodes JPEG with quality iteratively lowered until
 the output is under 150,000 bytes (`mb:150000`). `mb:` only works for
-JPEG output here — see the [`mb:` row](api-reference.md#simple-options)
+JPEG output here — see the [`mb:` row](processing-options.md#simple-options)
 in the API reference for why WebP/PNG/AVIF/GIF ignore it.
 
 ### Watermarking
@@ -129,7 +129,7 @@ text-watermarking option in this grammar at all.
 ### Presets
 
 Requires `PRESETS=thumbnail=rs:fill:300:300/q:80` (or similar) configured
-on the server — see [Presets and the allowlist](api-reference.md#presets-pr-and-the-processing-option-allowlist).
+on the server — see [Presets and the allowlist](processing-options-tuning.md#presets-pr-and-the-processing-option-allowlist).
 
 ```http
 GET /_K8QuPpYQSz_HDfhaUaWE5Intcf5K0dBqP2MSgEWRK8/pr:thumbnail/aHR0cHM6Ly9pbWFnZXMuZXhhbXBsZS5jb20vcGhvdG8uanBn.jpg
@@ -246,7 +246,7 @@ GET /Ak3BWWUBgmlzDcM-GVlhHk4aiUOMNx6jBPKXIjsUHPM/jpgo:1:1/q:85/aHR0cHM6Ly9pbWFnZ
 Progressive JPEG (`jpgo:1:...`) with full-resolution 4:4:4 chroma
 (`jpgo:...:1`, instead of this service's default 4:2:2), quality 85. Only
 the first two of imgproxy's six `jpgo:` slots exist here — see
-[JPEG tuning](api-reference.md#jpeg-tuning-jpgo) in the API reference.
+[JPEG tuning](processing-options-tuning.md#jpeg-tuning-jpgo) in the API reference.
 
 ### Lossless WebP
 

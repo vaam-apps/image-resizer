@@ -259,3 +259,14 @@ here only as history, not as current architecture:
   why rayon's intra-job work-stealing was never actually used. Not a dependency in `Cargo.toml`.
 - **`o2o`**, **`lru`**, **`axum-extra`** — none appear in `Cargo.toml`'s dependency list; no code
   under `src/` references them.
+
+## Storage backends
+
+Selected via `STORAGE_TYPE` and gated by Cargo feature flags — only the backend(s) the binary was compiled with are available:
+
+| Feature     | Backend               | Notes                                                                                                                                                               |
+| ----------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `local_fs`  | Local filesystem      | `LOCAL_FS_STORAGE_PATH`                                                                                                                                             |
+| `s3`        | S3 / MinIO-compatible | `MINIO_ENDPOINT_URL`, `MINIO_ACCESS_KEY_ID`, `MINIO_SECRET_ACCESS_KEY`, `MINIO_BUCKET`, `MINIO_REGION`                                                              |
+| `in_memory` | In-process map        | Test-only — compiled only under `cfg(test)` even when this feature is on, so it is never reachable from a real running binary, not just "discouraged in production" |
+| `otel`      | —                     | Not a storage backend: enables OpenTelemetry tracing/metrics export (Jaeger/OTLP) and mounts an authenticated `/metrics` endpoint. Independent of the three above.  |
