@@ -10,11 +10,11 @@ skills=.agents/skills
 node "$skills/aa-context-budget/scripts/context-budget.mjs" --strict
 node tools/check-page-length.mjs
 
-mapfile -t pages < <(git diff --name-only --diff-filter=d "$base"...HEAD -- '*.md' \
-  | grep -v -e '^\.agents/' -e '^\.claude/' -e '^\.goose/' -e '^\.kiro/' -e '^\.opencode/' \
-      -e '^CHANGELOG\.md$' -e '^docs/about/changelog\.md$' || true)
+mapfile -t pages < <(git diff --name-only --diff-filter=d "$base"...HEAD -- '*.md' |
+	grep -v -e '^\.agents/' -e '^\.claude/' -e '^\.goose/' -e '^\.kiro/' -e '^\.opencode/' \
+		-e '^CHANGELOG\.md$' -e '^docs/about/changelog\.md$' || true)
 if [ "${#pages[@]}" -eq 0 ]; then
-  echo "No changed Markdown pages."
-  exit 0
+	echo "No changed Markdown pages."
+	exit 0
 fi
 node "$skills/aa-plain-language/scripts/prose-check.mjs" --strict --diff "$base" "${pages[@]}"
