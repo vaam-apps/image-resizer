@@ -34,34 +34,34 @@ Captured on `feat/epic-9-foundation` at the commit preceding any P0 fix.
 Command: `cargo bench --features local_fs -- --sample-size 20 --measurement-time 2 --warm-up-time 1`
 Profile: criterion default (release). Machine: darwin/arm64.
 
-| Bench | Median |
-|---|---|
-| cache_key/generate_key | 687 ns |
-| decode/jpeg 640x360 | 825 µs |
-| decode/jpeg 1280x720 | 3.06 ms |
-| decode/jpeg 1920x1080 | 6.78 ms |
-| decode/png 640x360 | 1.72 ms |
-| decode/png 1280x720 | 6.75 ms |
-| decode/png 1920x1080 | 15.15 ms |
-| decode/webp 640x360 | 2.73 ms |
-| decode/webp 1280x720 | 11.10 ms |
-| decode/webp 1920x1080 | 24.67 ms |
-| encode/jpeg | 3.19 ms |
-| encode/png | 2.09 ms |
-| encode/webp | 2.25 ms |
-| resize/downscale nearest | 1.10 ms |
-| resize/downscale triangle | 5.65 ms |
-| resize/downscale catmull_rom | 10.71 ms |
-| resize/downscale gaussian | 16.01 ms |
-| resize/downscale lanczos3 | 17.39 ms |
-| resize/upscale nearest | 93.28 ms |
-| resize/upscale triangle | 110.69 ms |
-| resize/upscale catmull_rom | 133.96 ms |
-| resize/upscale gaussian | 144.71 ms |
-| resize/upscale lanczos3 | 143.02 ms |
-| pipeline photo_like -> thumbnail jpg | 14.88 ms |
-| pipeline flat -> resize png | 32.81 ms |
-| pipeline alpha -> resize webp | 2.94 ms |
+| Bench                                | Median    |
+| ------------------------------------ | --------- |
+| cache_key/generate_key               | 687 ns    |
+| decode/jpeg 640x360                  | 825 µs    |
+| decode/jpeg 1280x720                 | 3.06 ms   |
+| decode/jpeg 1920x1080                | 6.78 ms   |
+| decode/png 640x360                   | 1.72 ms   |
+| decode/png 1280x720                  | 6.75 ms   |
+| decode/png 1920x1080                 | 15.15 ms  |
+| decode/webp 640x360                  | 2.73 ms   |
+| decode/webp 1280x720                 | 11.10 ms  |
+| decode/webp 1920x1080                | 24.67 ms  |
+| encode/jpeg                          | 3.19 ms   |
+| encode/png                           | 2.09 ms   |
+| encode/webp                          | 2.25 ms   |
+| resize/downscale nearest             | 1.10 ms   |
+| resize/downscale triangle            | 5.65 ms   |
+| resize/downscale catmull_rom         | 10.71 ms  |
+| resize/downscale gaussian            | 16.01 ms  |
+| resize/downscale lanczos3            | 17.39 ms  |
+| resize/upscale nearest               | 93.28 ms  |
+| resize/upscale triangle              | 110.69 ms |
+| resize/upscale catmull_rom           | 133.96 ms |
+| resize/upscale gaussian              | 144.71 ms |
+| resize/upscale lanczos3              | 143.02 ms |
+| pipeline photo_like -> thumbnail jpg | 14.88 ms  |
+| pipeline flat -> resize png          | 32.81 ms  |
+| pipeline alpha -> resize webp        | 2.94 ms   |
 
 ## Observations that bear on open issues
 
@@ -91,20 +91,20 @@ kept as a stable `image`-crate-only reference) and is deliberately **not**
 representative of #63 - see `resize_fir/*` for the actual new code path,
 added alongside it in the same commit.
 
-| Bench | Pre-stage-1 | Post-stage-1 | Δ |
-|---|---:|---:|---:|
-| cache_key/generate_key | 953 ns | 954 ns | ~0% (unrelated) |
-| decode/jpeg 1920x1080 | 8.95 ms | 8.65 ms | ~0% (unrelated; see staleness warning) |
-| encode/jpeg | 3.06 ms | 3.14 ms | ~0% (unrelated) |
-| resize/downscale triangle *(old kernel, unaffected)* | 6.21 ms | 5.98 ms | noise |
-| resize/downscale lanczos3 *(old kernel, unaffected)* | 17.60 ms | 16.59 ms | noise |
-| **resize_fir/downscale triangle→bilinear** *(new kernel)* | n/a | **1.13 ms** | **5.3x faster than the old kernel** |
-| **resize_fir/downscale lanczos3** *(new kernel)* | n/a | **3.36 ms** | **4.95x faster than the old kernel** (this is the original 17.39ms baseline line item) |
-| resize_fir/upscale triangle→bilinear *(new kernel)* | n/a | 52.87 ms | 2.5x faster |
-| resize_fir/upscale lanczos3 *(new kernel)* | n/a | 61.13 ms | 2.8x faster |
-| **pipeline photo_like → thumbnail_jpg** | 16.02 ms | **10.78 ms** | **-32.7%** |
-| **pipeline flat → resize_png** | 26.34 ms | **8.37 ms** | **-68.2%** |
-| **pipeline alpha → resize_webp** | 6.59 ms | **5.21 ms** | **-21.0%** |
+| Bench                                                     | Pre-stage-1 | Post-stage-1 | Δ                                                                                      |
+| --------------------------------------------------------- | ----------: | -----------: | -------------------------------------------------------------------------------------: |
+| cache_key/generate_key                                    | 953 ns      | 954 ns       | ~0% (unrelated)                                                                        |
+| decode/jpeg 1920x1080                                     | 8.95 ms     | 8.65 ms      | ~0% (unrelated; see staleness warning)                                                 |
+| encode/jpeg                                               | 3.06 ms     | 3.14 ms      | ~0% (unrelated)                                                                        |
+| resize/downscale triangle *(old kernel, unaffected)*      | 6.21 ms     | 5.98 ms      | noise                                                                                  |
+| resize/downscale lanczos3 *(old kernel, unaffected)*      | 17.60 ms    | 16.59 ms     | noise                                                                                  |
+| **resize_fir/downscale triangle→bilinear** *(new kernel)* | n/a         | **1.13 ms**  | **5.3x faster than the old kernel**                                                    |
+| **resize_fir/downscale lanczos3** *(new kernel)*          | n/a         | **3.36 ms**  | **4.95x faster than the old kernel** (this is the original 17.39ms baseline line item) |
+| resize_fir/upscale triangle→bilinear *(new kernel)*       | n/a         | 52.87 ms     | 2.5x faster                                                                            |
+| resize_fir/upscale lanczos3 *(new kernel)*                | n/a         | 61.13 ms     | 2.8x faster                                                                            |
+| **pipeline photo_like → thumbnail_jpg**                   | 16.02 ms    | **10.78 ms** | **-32.7%**                                                                             |
+| **pipeline flat → resize_png**                            | 26.34 ms    | **8.37 ms**  | **-68.2%**                                                                             |
+| **pipeline alpha → resize_webp**                          | 6.59 ms     | **5.21 ms**  | **-21.0%**                                                                             |
 
 Quality/correctness, verified with `dssim` (not just byte-count
 comparison) against `fast_image_resize`'s output on a real downloaded
@@ -196,15 +196,15 @@ Real numbers, same command/profile/machine as every table above
 `cargo bench --features local_fs -- --sample-size 20 --measurement-time 2 --warm-up-time 1 encode`),
 captured on this branch:
 
-| Bench | Median | Note |
-|---|---:|---|
-| encode/png_default | 1.77 ms | `CompressionType::Fast` — what every old `encode/png` number above actually measured. Not production. |
-| encode/png_best | **99.31 ms** | `CompressionType::Best` + `FilterType::Adaptive` — exactly `encode_single_image`'s PNG arm. **This is production's real PNG encode cost.** |
-| encode/webp | 24.66 ms | unchanged, re-run for cross-check against the 23.79–24.26 ms range in the tables above — consistent |
-| encode/jpeg_baseline | 928 µs | unchanged, re-run for cross-check against 924–933 µs above — consistent |
-| encode/jpeg_progressive | 17.50 ms | unchanged, re-run for cross-check — consistent |
-| encode/jpeg_444 | 1.28 ms | unchanged, re-run for cross-check — consistent |
-| encode/jpeg_444_progressive | 23.77 ms | unchanged, re-run for cross-check — consistent |
+| Bench                       | Median       | Note                                                                                                                                       |
+| --------------------------- | -----------: | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| encode/png_default          | 1.77 ms      | `CompressionType::Fast` — what every old `encode/png` number above actually measured. Not production.                                      |
+| encode/png_best             | **99.31 ms** | `CompressionType::Best` + `FilterType::Adaptive` — exactly `encode_single_image`'s PNG arm. **This is production's real PNG encode cost.** |
+| encode/webp                 | 24.66 ms     | unchanged, re-run for cross-check against the 23.79–24.26 ms range in the tables above — consistent                                        |
+| encode/jpeg_baseline        | 928 µs       | unchanged, re-run for cross-check against 924–933 µs above — consistent                                                                    |
+| encode/jpeg_progressive     | 17.50 ms     | unchanged, re-run for cross-check — consistent                                                                                             |
+| encode/jpeg_444             | 1.28 ms      | unchanged, re-run for cross-check — consistent                                                                                             |
+| encode/jpeg_444_progressive | 23.77 ms     | unchanged, re-run for cross-check — consistent                                                                                             |
 
 `png_best` / `png_default` ≈ **56×** on this synthetic 800×450 gradient+noise
 fixture (`benches/fixtures.rs::photo_like`, resized). A separate check on 24

@@ -2,7 +2,7 @@
 
 Part of [api-reference.md](api-reference.md).
 
-### JPEG tuning (`jpgo:`)
+## JPEG tuning (`jpgo:`)
 
 ```text
 jpgo:{progressive}:{no_subsample}
@@ -22,7 +22,7 @@ with `400`** if a third argument or beyond is present — there is no
 equivalent knob in the `jpeg-encoder` encoder this service routes JPEG
 through; it does not implement trellis quantisation at all.
 
-### Trim (`t:`)
+## Trim (`t:`)
 
 ```text
 t:{threshold}:{color}:{equal_hor}:{equal_ver}
@@ -44,7 +44,7 @@ applied, right after decode/autorotate and before crop/resize
   set, the two opposing trim amounts on that axis are clamped to their
   minimum, so only a symmetric amount is cut.
 
-### Padding (`pd:`)
+## Padding (`pd:`)
 
 ```text
 pd:{top}:{right}:{bottom}:{left}
@@ -64,7 +64,7 @@ positional, not a value-count switch. At least the `top` argument must be
 present. Applied after `ex:` (extend), always enlarging the canvas via a
 `background`-coloured fill.
 
-### Presets (`pr:`) and the processing-option allowlist
+## Presets (`pr:`) and the processing-option allowlist
 
 ```text
 pr:{name}[:{name2}...]

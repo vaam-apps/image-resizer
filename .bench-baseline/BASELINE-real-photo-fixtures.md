@@ -64,19 +64,19 @@ Command: `cargo bench --features local_fs -- --sample-size 20
 --measurement-time 2 --warm-up-time 1`. Machine: darwin/arm64, rustc
 1.95.0, commit `603ba9d`. All figures are medians.
 
-| Bench | synthetic | photo | photo/synthetic |
-|---|---:|---:|---:|
-| decode/jpeg 640x360 | 822.4 µs | 597.8 µs | 0.73× |
-| decode/jpeg 1280x720 | 3.271 ms | 2.231 ms | 0.68× |
-| decode/jpeg 1920x1080 | 7.319 ms | 4.893 ms | 0.67× |
-| decode/png 640x360 | 1.582 ms | 902.3 µs | 0.57× |
-| decode/png 1280x720 | 6.360 ms | 3.184 ms | 0.50× |
-| decode/png 1920x1080 | 14.00 ms | 8.002 ms | 0.57× |
-| decode/webp 640x360 | 3.630 ms | 2.192 ms | 0.60× |
-| decode/webp 1280x720 | 14.28 ms | 8.093 ms | 0.57× |
+| Bench                     | synthetic    | photo        | photo/synthetic          |
+| ------------------------- | -----------: | -----------: | -----------------------: |
+| decode/jpeg 640x360       | 822.4 µs     | 597.8 µs     | 0.73×                    |
+| decode/jpeg 1280x720      | 3.271 ms     | 2.231 ms     | 0.68×                    |
+| decode/jpeg 1920x1080     | 7.319 ms     | 4.893 ms     | 0.67×                    |
+| decode/png 640x360        | 1.582 ms     | 902.3 µs     | 0.57×                    |
+| decode/png 1280x720       | 6.360 ms     | 3.184 ms     | 0.50×                    |
+| decode/png 1920x1080      | 14.00 ms     | 8.002 ms     | 0.57×                    |
+| decode/webp 640x360       | 3.630 ms     | 2.192 ms     | 0.60×                    |
+| decode/webp 1280x720      | 14.28 ms     | 8.093 ms     | 0.57×                    |
 | **decode/webp 1920x1080** | **32.27 ms** | **18.19 ms** | **0.56× (1.77× faster)** |
-| decode/avif 640x360 | 5.960 ms | 4.544 ms | 0.76× |
-| decode/avif 1280x720 | 24.19 ms | 15.02 ms | 0.62× |
+| decode/avif 640x360       | 5.960 ms     | 4.544 ms     | 0.76×                    |
+| decode/avif 1280x720      | 24.19 ms     | 15.02 ms     | 0.62×                    |
 | **decode/avif 1920x1080** | **55.13 ms** | **31.54 ms** | **0.57× (1.75× faster)** |
 
 Every single decode case is faster on the real photo, every codec, every
@@ -129,16 +129,16 @@ actually reaches the encode step in production). Real photo source:
 `fixtures::real_photo_sized(800, 450, Jpeg)` (cover-crop of the embedded
 Blue Marble photo). All figures are medians.
 
-| Bench | synthetic | photo | photo/synthetic |
-|---|---:|---:|---:|
-| encode/png_default | 1.689 ms | 1.277 ms | 0.76× |
-| encode/png_best | 98.93 ms | 66.41 ms | 0.67× |
-| encode/webp | 23.66 ms | 20.29 ms | 0.86× |
-| encode/jpeg_baseline | 930.0 µs | 934.1 µs | 1.00× (noise) |
-| **encode/jpeg_progressive** | **17.58 ms** | **25.36 ms** | **1.44× (slower)** |
-| encode/jpeg_444 | 1.253 ms | 1.297 ms | 1.04× |
+| Bench                           | synthetic    | photo        | photo/synthetic    |
+| ------------------------------- | -----------: | -----------: | -----------------: |
+| encode/png_default              | 1.689 ms     | 1.277 ms     | 0.76×              |
+| encode/png_best                 | 98.93 ms     | 66.41 ms     | 0.67×              |
+| encode/webp                     | 23.66 ms     | 20.29 ms     | 0.86×              |
+| encode/jpeg_baseline            | 930.0 µs     | 934.1 µs     | 1.00× (noise)      |
+| **encode/jpeg_progressive**     | **17.58 ms** | **25.36 ms** | **1.44× (slower)** |
+| encode/jpeg_444                 | 1.253 ms     | 1.297 ms     | 1.04×              |
 | **encode/jpeg_444_progressive** | **24.23 ms** | **34.29 ms** | **1.42× (slower)** |
-| encode/avif | 65.89 ms | 64.23 ms | 0.97× |
+| encode/avif                     | 65.89 ms     | 64.23 ms     | 0.97×              |
 
 **Not a uniform "real is faster" story, and that's worth recording in its
 own right.** PNG/WebP/AVIF encode faster on the real photo (matching the
@@ -155,13 +155,13 @@ than assuming synthetic is a uniformly-conservative stand-in.
 
 ### Pipeline: real-photo cases added, largest-source case not directly comparable
 
-| Bench | Median |
-|---|---:|
-| pipeline/photo_like/thumbnail_jpg (synthetic, 1920x1080→300x300) | 6.148 ms |
-| **pipeline/photo_real/thumbnail_jpg** (real, 1920x1080→300x300) | **3.628 ms (1.69× faster)** |
-| pipeline/photo_4k/large_downscale_thumbnail_jpg (synthetic, 3840x2160→200x113) | 19.59 ms |
-| pipeline/photo_real_large/large_downscale_thumbnail_jpg (real, **2200x1100**→200x113) | 3.405 ms |
-| pipeline/photo_real_earthrise/thumbnail_jpg (real, 1280x1280→300x300, second photo) | 2.580 ms |
+| Bench                                                                                 | Median                      |
+| ------------------------------------------------------------------------------------- | --------------------------: |
+| pipeline/photo_like/thumbnail_jpg (synthetic, 1920x1080→300x300)                      | 6.148 ms                    |
+| **pipeline/photo_real/thumbnail_jpg** (real, 1920x1080→300x300)                       | **3.628 ms (1.69× faster)** |
+| pipeline/photo_4k/large_downscale_thumbnail_jpg (synthetic, 3840x2160→200x113)        | 19.59 ms                    |
+| pipeline/photo_real_large/large_downscale_thumbnail_jpg (real, **2200x1100**→200x113) | 3.405 ms                    |
+| pipeline/photo_real_earthrise/thumbnail_jpg (real, 1280x1280→300x300, second photo)   | 2.580 ms                    |
 
 The `photo_real_large` row is **not** a clean synthetic-vs-real comparison
 like the others — the committed real source tops out at 2200×1100 (see
@@ -220,19 +220,19 @@ comparison. Numbers below use VUS=2 for exactly this reason.
 Cold cache, VUS=2, 15s, `FORMATS=jpg,png,webp,avif` (new default), every
 run verified `outcome_non2xx = outcome_timeout = outcome_conn_error = 0`:
 
-| engine | p50 ms | p90 ms | p99 ms | images/s | req/image |
-|---|---:|---:|---:|---:|---:|
-| imgproxy | 40.61 | 100.64 | 172.28 | 39.66 | 1.00 |
-| emgr local_fs | 105.09 | 200.06 | 361.88 | 16.49 | 2.00 |
-| emgr s3 | 110.90 | 214.06 | 396.06 | 15.10 | 2.00 |
+| engine        | p50 ms | p90 ms | p99 ms | images/s | req/image |
+| ------------- | -----: | -----: | -----: | -------: | --------: |
+| imgproxy      | 40.61  | 100.64 | 172.28 | 39.66    | 1.00      |
+| emgr local_fs | 105.09 | 200.06 | 361.88 | 16.49    | 2.00      |
+| emgr s3       | 110.90 | 214.06 | 396.06 | 15.10    | 2.00      |
 
 Warm cache, same run set:
 
-| engine | p50 ms | p90 ms | p99 ms | images/s |
-|---|---:|---:|---:|---:|
-| imgproxy | 41.48 | 98.52 | 163.81 | 39.87 |
-| emgr local_fs | 0.39 | 0.51 | 0.91 | 4752.63 |
-| emgr s3 | 0.63 | 0.91 | 1.77 | 2839.04 |
+| engine        | p50 ms | p90 ms | p99 ms | images/s |
+| ------------- | -----: | -----: | -----: | -------: |
+| imgproxy      | 41.48  | 98.52  | 163.81 | 39.87    |
+| emgr local_fs | 0.39   | 0.51   | 0.91   | 4752.63  |
+| emgr s3       | 0.63   | 0.91   | 1.77   | 2839.04  |
 
 These are **not directly comparable to the "Post-#67 baseline" three-way
 table above** — that table used `FORMATS=jpg,png,webp` (no AVIF) and a

@@ -13,25 +13,25 @@ both sets of numbers invisibly.
 
 ### Layer 1 — criterion
 
-| Bench | Value |
-|---|---:|
-| cache_key/generate_key | 1.65 µs |
-| decode/jpeg 640×360 | 820 µs |
-| decode/jpeg 1280×720 | 3.24 ms |
-| decode/jpeg 1920×1080 | 7.20 ms |
-| decode/png 1920×1080 | 14.18 ms |
-| decode/webp 1920×1080 | 24.70 ms |
-| encode/jpeg_baseline | 933 µs |
-| encode/jpeg_444 | 1.27 ms |
-| encode/jpeg_progressive | 17.81 ms |
-| encode/jpeg_444_progressive | 24.44 ms |
-| encode/png | 1.71 ms |
-| encode/webp | 24.26 ms |
-| resize_fir/downscale triangle | 1.15 ms |
-| resize_fir/downscale lanczos3 | 3.43 ms |
-| pipeline photo_like → thumbnail_jpg | 6.17 ms |
-| pipeline flat → resize_png | 8.64 ms |
-| pipeline alpha → resize_webp | 5.42 ms |
+| Bench                                             | Value    |
+| ------------------------------------------------- | -------: |
+| cache_key/generate_key                            | 1.65 µs  |
+| decode/jpeg 640×360                               | 820 µs   |
+| decode/jpeg 1280×720                              | 3.24 ms  |
+| decode/jpeg 1920×1080                             | 7.20 ms  |
+| decode/png 1920×1080                              | 14.18 ms |
+| decode/webp 1920×1080                             | 24.70 ms |
+| encode/jpeg_baseline                              | 933 µs   |
+| encode/jpeg_444                                   | 1.27 ms  |
+| encode/jpeg_progressive                           | 17.81 ms |
+| encode/jpeg_444_progressive                       | 24.44 ms |
+| encode/png                                        | 1.71 ms  |
+| encode/webp                                       | 24.26 ms |
+| resize_fir/downscale triangle                     | 1.15 ms  |
+| resize_fir/downscale lanczos3                     | 3.43 ms  |
+| pipeline photo_like → thumbnail_jpg               | 6.17 ms  |
+| pipeline flat → resize_png                        | 8.64 ms  |
+| pipeline alpha → resize_webp                      | 5.42 ms  |
 | pipeline photo_4k → large_downscale_thumbnail_jpg | 19.65 ms |
 
 **#67 recovered most of the inherited `zune-jpeg` regression.** 640×360 is back
@@ -59,35 +59,35 @@ of the 18 runs verified `outcome_non2xx`, `outcome_timeout` and
 (`iteration_duration`), not per HTTP request — see `bench-imgproxy/README.md`
 for why the per-request view is not comparable across these engines.
 
-**Cold cache**
+**Cold cache:**
 
-| engine | p50 | p90 | p99 | images/s | req/image |
-|---|---:|---:|---:|---:|---:|
-| imgproxy | 20.50 | 64.54 | 130.92 | 64.51 | 1.00 |
-| emgr local_fs | 66.82 | 154.36 | 303.57 | 23.56 | 2.00 |
-| emgr s3 | 68.92 | 149.59 | 306.00 | 23.39 | 2.00 |
+| engine        | p50   | p90    | p99    | images/s | req/image |
+| ------------- | ----: | -----: | -----: | -------: | --------: |
+| imgproxy      | 20.50 | 64.54  | 130.92 | 64.51    | 1.00      |
+| emgr local_fs | 66.82 | 154.36 | 303.57 | 23.56    | 2.00      |
+| emgr s3       | 68.92 | 149.59 | 306.00 | 23.39    | 2.00      |
 
 Gap vs imgproxy — local_fs: p50 **3.26×**, p90 2.39×, p99 2.32×, throughput
 2.74×. s3: p50 3.36×, p90 2.32×, p99 2.34×, throughput 2.76×.
 
-**Warm cache**
+**Warm cache:**
 
-| engine | p50 | p90 | p99 | images/s |
-|---|---:|---:|---:|---:|
-| imgproxy | 20.10 | 63.20 | 129.39 | 64.94 |
+| engine        | p50      | p90      | p99      | images/s    |
+| ------------- | -------: | -------: | -------: | ----------: |
+| imgproxy      | 20.10    | 63.20    | 129.39   | 64.94       |
 | emgr local_fs | **0.39** | **0.50** | **0.77** | **4851.95** |
-| emgr s3 | 0.60 | 0.82 | 1.51 | 3020.46 |
+| emgr s3       | 0.60     | 0.82     | 1.51     | 3020.46     |
 
 Warm is not a processing comparison: imgproxy has no result cache and
 reprocesses every request.
 
 ### #67 moved the cold numbers, against expectation — worth recording why
 
-| Cold, per image | pre-#67 | post-#67 |
-|---|---:|---:|
-| emgr p50 | 75.81 ms | **66.82 ms** (−11.9%) |
-| emgr images/s | 21.72 | **23.56** (+8.5%) |
-| gap vs imgproxy, p50 | 3.65× | **3.26×** |
+| Cold, per image      | pre-#67  | post-#67              |
+| -------------------- | -------: | --------------------: |
+| emgr p50             | 75.81 ms | **66.82 ms** (−11.9%) |
+| emgr images/s        | 21.72    | **23.56** (+8.5%)     |
+| gap vs imgproxy, p50 | 3.65×    | **3.26×**             |
 
 This was predicted *not* to move, on the reasoning that the harness requests
 resizes and so already used the DCT-scaled mozjpeg path from #63 stage 2. That
