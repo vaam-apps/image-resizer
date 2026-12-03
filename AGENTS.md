@@ -7,7 +7,8 @@
 EmgR is an imgproxy-compatible image resizing service in Rust (Axum and Tokio). It fetches a
 source image and resizes it as an HMAC-signed URL says. It caches the result to a storage backend
 and redirects the caller to the cached bytes. The crate is `emgr`: a service, never published to
-crates.io. Start at `README.md`; the docs are in `docs/`, the decisions in `adr/`.
+crates.io. Start at `README.md`; the docs are in `docs/`, the arc42 in `docs/architecture/`. The decision
+records are kept in the private context repository; `adr/` keeps a stub at each old path.
 
 ## How we work
 
