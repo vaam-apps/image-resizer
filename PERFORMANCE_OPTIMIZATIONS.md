@@ -171,7 +171,7 @@ single-operation micro-benchmarks inside the Rust binary; they do not cover
 routing, source fetch, storage round trips, or the redirect hop. The full
 three-way comparison against imgproxy (`bench-imgproxy/`, a k6 harness) is
 also tracked in `.bench-baseline/BASELINE.md`, and is summarized honestly in
-the [README's Performance section](README.md#performance). That cold-cache
+the [README's Performance section](docs/architecture/10-quality-requirements.md#performance). That cold-cache
 comparison ran the full processing pipeline through the old C codecs, so the
 ratio it reported is void after #134: **TODO(re-measure)** (was:
 ~3.48x slower on p50, ~2.86x less throughput than imgproxy on a cold cache).

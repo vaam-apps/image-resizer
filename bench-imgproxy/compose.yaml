@@ -186,7 +186,7 @@ services:
       # deliberately given more headroom than MAX_CONCURRENT_PROCESSING so
       # download concurrency is never the bottleneck being measured.
       # imgproxy has no equivalent separate download-concurrency knob; see
-      # README's fairness notes.
+      # fairness notes (fairness.md).
       MAX_CONCURRENT_DOWNLOADS: "8"
       # CRITICAL FAIRNESS CONTROL. emgr ships a per-IP rate limiter (#43);
       # imgproxy has no equivalent. Left at the production default

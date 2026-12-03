@@ -81,6 +81,15 @@ export default defineMd3Config({
       {
         text: "Architecture",
         items: [
+          { text: "arc42 index", link: "/architecture/README" },
+          { text: "1. Introduction and goals", link: "/architecture/01-introduction-and-goals" },
+          { text: "3. Context and scope", link: "/architecture/03-context-and-scope" },
+          { text: "4. Solution strategy", link: "/architecture/04-solution-strategy" },
+          { text: "6. Runtime view", link: "/architecture/06-runtime-view" },
+          { text: "8. Cross-cutting concepts", link: "/architecture/08-crosscutting-concepts" },
+          { text: "9. Architecture decisions", link: "/architecture/09-architecture-decisions" },
+          { text: "10. Quality requirements", link: "/architecture/10-quality-requirements" },
+          { text: "12. Glossary", link: "/architecture/12-glossary" },
           { text: "Overview", link: "/architecture/overview" },
           { text: "Security, codecs and cache keys", link: "/architecture/security-codecs-and-cache-keys" },
           { text: "Components", link: "/architecture/components" },

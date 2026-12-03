@@ -169,7 +169,7 @@ has no equivalent: `adr/0001-image-engine.md` verified directly against
 decode. (This is distinct from `emgr`'s primary JPEG decode path, which
 does DCT-scale via `jpeg-decoder`'s `Decoder::scale()` as of #134 --
 `mozjpeg` provided the same capability before it -- chosen specifically
-for that API; see [Image engine](../README.md#image-engine). `zune-jpeg`
+for that API; see [Image engine](../docs/architecture/04-solution-strategy.md#image-engine). `zune-jpeg`
 is reached only as a fallback on a primary-decoder failure.) Neither path
 has a scaled-decode option for WebP or AVIF. The project's own criterion
 baseline (`.bench-baseline/BASELINE.md`) shows decode already a
